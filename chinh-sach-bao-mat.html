@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chính sách quyền riêng tư – FoxAI</title>
+    <meta
+      name="description"
+      content="Chính sách quyền riêng tư của bot Discord FoxAI: dữ liệu được xử lý, bên nhận dữ liệu, thời hạn lưu và cách gửi yêu cầu."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <style>
+      :root {
+        --bg: #f5f6f8;
+        --surface: #ffffff;
+        --ink: #18202e;
+        --muted: #566174;
+        --line: #dde1e8;
+        --accent: #0b6a72;
+        --accent-soft: #e3f2f3;
+        --note-bg: #fff6e0;
+        --note-line: #e3b341;
+        --note-ink: #5b4300;
+        --serif:
+          "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+          "Times New Roman", serif;
+        --sans:
+          system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+          sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0f141c;
+          --surface: #171d27;
+          --ink: #e6e9ef;
+          --muted: #9aa4b5;
+          --line: #283140;
+          --accent: #5cc7cf;
+          --accent-soft: #16303a;
+          --note-bg: #2a2410;
+          --note-line: #a98322;
+          --note-ink: #f0d896;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: 1.25rem;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 1rem/1.7 var(--sans);
+        -webkit-text-size-adjust: 100%;
+      }
+      a {
+        color: var(--accent);
+        text-underline-offset: 0.18em;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 3px;
+      }
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        background: var(--surface);
+      }
+      .topbar-in {
+        max-width: 68rem;
+        margin: 0 auto;
+        padding: 0.9rem 1.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.5rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-family: var(--serif);
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--ink);
+        text-decoration: none;
+      }
+      .switch {
+        display: flex;
+        gap: 0.25rem;
+        font-size: 0.95rem;
+      }
+      .switch a {
+        padding: 0.35rem 0.8rem;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--muted);
+      }
+      .switch a[aria-current="page"] {
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .switch a:not([aria-current]):hover {
+        color: var(--ink);
+      }
+      header.doc {
+        max-width: 68rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 1.5rem;
+      }
+      header.doc h1 {
+        font-family: var(--serif);
+        font-size: clamp(1.8rem, 5vw, 2.8rem);
+        line-height: 1.15;
+        margin: 0 0 0.75rem;
+        letter-spacing: -0.01em;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin: 0;
+      }
+      .meta strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .wrap {
+        max-width: 68rem;
+        margin: 0 auto;
+        padding: 0 1.25rem 3rem;
+        display: grid;
+        grid-template-columns: 15rem minmax(0, 1fr);
+        gap: 3rem;
+      }
+      @media (max-width: 55.99rem) {
+        .wrap {
+          grid-template-columns: 1fr;
+          gap: 1.25rem;
+        }
+      }
+      nav.toc {
+        align-self: start;
+        position: sticky;
+        top: 1.25rem;
+        font-size: 0.93rem;
+      }
+      @media (max-width: 55.99rem) {
+        nav.toc {
+          position: static;
+        }
+      }
+      nav.toc summary {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 0.6rem 0.9rem;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        list-style: none;
+      }
+      nav.toc summary::-webkit-details-marker {
+        display: none;
+      }
+      @media (min-width: 56rem) {
+        nav.toc summary {
+          display: none;
+        }
+      }
+      nav.toc ol {
+        margin: 0.5rem 0 0;
+        padding: 0;
+        list-style: none;
+        border-left: 2px solid var(--line);
+      }
+      nav.toc li a {
+        display: block;
+        padding: 0.3rem 0.9rem;
+        color: var(--muted);
+        text-decoration: none;
+        line-height: 1.4;
+      }
+      nav.toc li a:hover {
+        color: var(--accent);
+      }
+      main {
+        min-width: 0;
+      }
+      .notice {
+        background: var(--note-bg);
+        border-left: 4px solid var(--note-line);
+        color: var(--note-ink);
+        padding: 1rem 1.15rem;
+        border-radius: 0 8px 8px 0;
+        margin: 0 0 1rem;
+      }
+      .notice p {
+        margin: 0;
+      }
+      .notice p + p {
+        margin-top: 0.5rem;
+      }
+      .notice.soft {
+        background: var(--accent-soft);
+        border-left-color: var(--accent);
+        color: var(--ink);
+      }
+      section {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 1.5rem 1.5rem 1.25rem;
+        margin: 0 0 1rem;
+      }
+      section h2 {
+        font-family: var(--serif);
+        font-size: 1.4rem;
+        line-height: 1.3;
+        margin: 0 0 0.75rem;
+      }
+      section p {
+        margin: 0 0 0.9rem;
+        max-width: 68ch;
+      }
+      section p:last-child,
+      section ul:last-child {
+        margin-bottom: 0;
+      }
+      section ul {
+        margin: 0 0 0.9rem;
+        padding-left: 1.25rem;
+        max-width: 68ch;
+      }
+      section li {
+        margin-bottom: 0.4rem;
+      }
+      section li::marker {
+        color: var(--accent);
+      }
+      .who {
+        list-style: none;
+        padding: 0;
+      }
+      .who li {
+        display: grid;
+        grid-template-columns: 10.5rem 1fr;
+        gap: 0.25rem 1rem;
+        padding: 0.55rem 0;
+        border-bottom: 1px solid var(--line);
+        margin: 0;
+      }
+      .who li:last-child {
+        border-bottom: 0;
+      }
+      .who span {
+        color: var(--muted);
+      }
+      @media (max-width: 34rem) {
+        .who li {
+          grid-template-columns: 1fr;
+        }
+      }
+      .sources a {
+        overflow-wrap: anywhere;
+      }
+      footer {
+        max-width: 68rem;
+        margin: 0 auto;
+        padding: 0 1.25rem 3rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      footer a {
+        color: inherit;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-in">
+        <a class="brand" href="#top">FoxAI</a>
+        <nav class="switch" aria-label="Văn bản pháp lý">
+          <a href="chinh-sach-bao-mat.html" aria-current="page"
+            >Quyền riêng tư</a
+          >
+          <a href="dieu-khoan-dich-vu.html">Điều khoản dịch vụ</a>
+        </nav>
+      </div>
+    </div>
+
+    <header class="doc" id="top">
+      <h1>Chính sách quyền riêng tư FoxAI</h1>
+      <p class="meta">
+        <strong>Cập nhật ngày 27/11/2026</strong> · Ngày bắt đầu áp dụng:
+        <strong>27/11/2026</strong>
+      </p>
+    </header>
+
+    <div class="wrap">
+      <nav class="toc" aria-label="Mục lục">
+        <details id="toc-details">
+          <summary>Mục lục</summary>
+          <ol>
+            <li><a href="#s1">1. Đơn vị chịu trách nhiệm và liên hệ</a></li>
+            <li><a href="#s2">2. Dữ liệu đang được xử lý</a></li>
+            <li><a href="#s3">3. Mục đích xử lý</a></li>
+            <li><a href="#s4">4. Bên nhận dữ liệu và nơi xử lý</a></li>
+            <li><a href="#s5">5. Thời hạn lưu và xóa</a></li>
+            <li><a href="#s6">6. Quyền truy cập và bảo mật</a></li>
+            <li><a href="#s7">7. Độ tuổi sử dụng</a></li>
+            <li><a href="#s8">8. Thay đổi chính sách</a></li>
+            <li><a href="#s9">9. Liên hệ</a></li>
+            <li><a href="#nguon">Nguồn quy định</a></li>
+          </ol>
+        </details>
+      </nav>
+
+      <main>
+        <div class="notice">
+          <p>
+            <strong>Đối tượng sử dụng:</strong> FoxAI chỉ dành cho người từ đủ
+            18 tuổi. Không sử dụng hoặc cung cấp dịch vụ này cho người dưới 18
+            tuổi.
+          </p>
+          <p>
+            <strong>Lưu ý:</strong> Mã nguồn hiện tại chưa có bước xác minh
+            tuổi; giới hạn này hiện được thông báo trong chính sách nhưng chưa
+            được tự động kiểm tra bởi bot.
+          </p>
+        </div>
+
+        <section id="s1">
+          <h2>1. Đơn vị chịu trách nhiệm và liên hệ</h2>
+          <ul class="who">
+            <li>
+              <span>Đơn vị/cá nhân</span
+              ><strong>Nguyễn Phạm Quang Phương</strong>
+            </li>
+            <li><span>Địa chỉ</span><strong>Hạ Long, Quảng Ninh</strong></li>
+            <li>
+              <span>Email quyền riêng tư / yêu cầu dữ liệu</span
+              ><a href="mailto:phuongga84.dtr@gmail.com"
+                >phuongga84.dtr@gmail.com</a
+              >
+            </li>
+            <li><span>Ngày có hiệu lực</span><strong>27/11/2026</strong></li>
+          </ul>
+          <p>
+            Chính sách này mô tả dữ liệu FoxAI xử lý theo mã nguồn hiện có. Dữ
+            liệu Discord và cách Discord xử lý dữ liệu còn chịu chính sách riêng
+            của Discord.
+          </p>
+        </section>
+
+        <section id="s2">
+          <h2>2. Dữ liệu đang được xử lý trong bot hiện tại</h2>
+          <p>
+            Khi người dùng nhắc FoxAI hoặc trả lời tin nhắn của bot, mã nguồn
+            hiện gửi tới Gemini:
+          </p>
+          <ul>
+            <li>Nội dung câu hỏi sau khi bỏ phần nhắc bot.</li>
+            <li>Tên hiển thị của người hỏi.</li>
+            <li>Tên máy chủ Discord và tên phòng chat.</li>
+          </ul>
+          <p>
+            Bot bỏ qua tin nhắn do bot khác gửi. Mã nguồn không ghi các nội dung
+            này vào cơ sở dữ liệu riêng; lịch sử chat do tiến trình bot giữ tạm
+            trong bộ nhớ theo từng kênh. Bộ nhớ này có thể mất khi bot khởi động
+            lại. Nội dung tin nhắn vẫn có thể được Discord lưu theo cách riêng
+            của Discord. Google xử lý câu hỏi và ngữ cảnh theo loại dịch vụ
+            Gemini API đang dùng, điều khoản và cấu hình tài khoản API; đơn vị
+            cung cấp cần xác nhận đang dùng hạn mức miễn phí hay trả phí để xác
+            định chính xác cách Google sử dụng và lưu nội dung.
+          </p>
+          <p>
+            Bot cũng cần biến môi trường chứa Discord token và Gemini API key để
+            hoạt động. Đây là thông tin xác thực dịch vụ, không phải hồ sơ người
+            dùng; không công khai hoặc gửi các khóa này trong tin nhắn.
+          </p>
+        </section>
+
+        <section id="s3">
+          <h2>3. Mục đích xử lý</h2>
+          <p>
+            Ở phiên bản hiện tại, dữ liệu được dùng để nhận biết ngữ cảnh câu
+            hỏi, gửi câu hỏi tới AI và trả lời trong Discord; xử lý lỗi và bảo
+            vệ hoạt động của bot. Nếu tính năng hoặc loại dữ liệu mới được bổ
+            sung trong tương lai, chính sách sẽ được cập nhật trước khi tính
+            năng đó hoạt động.
+          </p>
+        </section>
+
+        <section id="s4">
+          <h2>4. Bên nhận dữ liệu và nơi xử lý</h2>
+          <ul>
+            <li>
+              <strong>Discord:</strong> cung cấp nền tảng nơi tin nhắn được gửi
+              và hiển thị; Discord có thể lưu nội dung theo chính sách của mình.
+            </li>
+            <li>
+              <strong>Google Gemini API:</strong> nhận prompt gồm câu hỏi và ngữ
+              cảnh nêu tại mục 2 để tạo câu trả lời. Nếu tài khoản API dùng dịch
+              vụ miễn phí, điều khoản Google cho phép dùng nội dung gửi và câu
+              trả lời để cải thiện/phát triển sản phẩm, và người đánh giá có thể
+              đọc/xử lý; Google yêu cầu không gửi thông tin cá nhân, nhạy cảm
+              hoặc bí mật vào dịch vụ miễn phí. Với dịch vụ trả phí, điều khoản
+              nêu Google không dùng prompt/câu trả lời để cải thiện sản phẩm,
+              nhưng có thể ghi log trong thời hạn giới hạn vì an toàn, tuân thủ
+              và lưu trữ tạm thời tại quốc gia có cơ sở của Google. Cấu hình
+              FoxAI hiện chưa xác định loại tài khoản, nên cần xác nhận trước
+              khi vận hành.
+            </li>
+            <li>
+              <strong>Cơ quan có thẩm quyền:</strong> chỉ khi pháp luật yêu cầu
+              hoặc cho phép.
+            </li>
+          </ul>
+          <p>
+            Việc gửi dữ liệu cho nhà cung cấp ở nước ngoài có thể là xử
+            lý/chuyển dữ liệu xuyên biên giới. Đơn vị cung cấp cần xác định và
+            hoàn tất nghĩa vụ pháp lý tương ứng trước khi đưa dữ liệu cá nhân
+            vào luồng này.
+          </p>
+        </section>
+
+        <section id="s5">
+          <h2>5. Thời hạn lưu và xóa</h2>
+          <p>
+            <strong>Bot hiện tại:</strong> phiên chat lưu trong bộ nhớ tiến
+            trình theo kênh; không thấy chức năng lưu lịch sử chat vào cơ sở dữ
+            liệu trong mã nguồn được kiểm tra. Thời hạn log, lưu prompt và bản
+            sao phía Discord/Google do cấu hình và chính sách của các bên đó
+            quyết định; hiện chưa được cấu hình/kiểm chứng trong repo.
+          </p>
+          <p>
+            Yêu cầu truy cập, sửa, rút lại sự đồng ý, hạn chế xử lý hoặc xóa dữ
+            liệu có thể gửi tới
+            <a href="mailto:phuongga84.dtr@gmail.com"
+              >phuongga84.dtr@gmail.com</a
+            >. Đơn vị cung cấp sẽ xác minh người gửi và phản hồi theo thời hạn
+            pháp luật. Yêu cầu xóa trong FoxAI không tự xóa tin nhắn trên
+            Discord, bản sao do Google giữ theo điều khoản của họ hoặc dữ liệu
+            phải lưu theo luật.
+          </p>
+        </section>
+
+        <section id="s6">
+          <h2>6. Quyền truy cập và bảo mật</h2>
+          <p>
+            Đơn vị cung cấp giới hạn quyền truy cập cần thiết, bảo vệ khóa API,
+            kiểm soát tài khoản quản trị và áp dụng biện pháp kỹ thuật phù hợp.
+            Mã nguồn hiện dùng tệp môi trường cho khóa; không có cơ sở dữ liệu
+            hồ sơ người dùng. Mã nguồn chưa thể hiện nhật ký truy cập hoặc quy
+            trình xử lý sự cố.
+          </p>
+          <p>
+            Không hệ thống nào bảo đảm an toàn tuyệt đối. Nếu xảy ra sự cố ảnh
+            hưởng dữ liệu, đơn vị cung cấp sẽ thực hiện biện pháp khắc phục và
+            thông báo cho người/bên liên quan, cơ quan có thẩm quyền khi pháp
+            luật yêu cầu.
+          </p>
+        </section>
+
+        <section id="s7">
+          <h2>7. Độ tuổi sử dụng</h2>
+          <p>
+            FoxAI chỉ dành cho người từ đủ 18 tuổi. Đơn vị cung cấp không chủ
+            đích thu thập dữ liệu của người dưới 18 tuổi. Nếu phát hiện người
+            dưới 18 tuổi đã gửi dữ liệu cho bot, vui lòng liên hệ email bên dưới
+            để được hướng dẫn xử lý.
+          </p>
+        </section>
+
+        <section id="s8">
+          <h2>8. Thay đổi chính sách</h2>
+          <p>
+            Đơn vị cung cấp sẽ cập nhật chính sách khi thay đổi tính năng, nhà
+            cung cấp, mục đích, loại dữ liệu hoặc thời hạn lưu. Bản mới sẽ ghi
+            ngày hiệu lực và được thông báo trước; sự đồng ý mới sẽ được lấy nếu
+            pháp luật yêu cầu.
+          </p>
+        </section>
+
+        <section id="s9">
+          <h2>9. Liên hệ</h2>
+          <p>
+            Gửi yêu cầu hoặc khiếu nại về dữ liệu tới
+            <a
+              href="mailto:phuongga84.dtr@gmail.com?subject=Quy%E1%BB%81n%20ri%C3%AAng%20t%C6%B0%20FoxAI"
+              >phuongga84.dtr@gmail.com</a
+            >, tiêu đề “Quyền riêng tư FoxAI”. Địa chỉ liên hệ:
+            <strong>Hạ Long, Quảng Ninh</strong>. Vui lòng nêu yêu cầu và thông
+            tin đủ để xác minh; không gửi mật khẩu, token, API key hoặc giấy tờ
+            tùy thân không cần thiết.
+          </p>
+        </section>
+
+        <section id="nguon" class="sources">
+          <h2>Nguồn quy định và thông tin nhà cung cấp</h2>
+          <ul>
+            <li>
+              <a
+                href="https://ai.google.dev/gemini-api/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Điều khoản bổ sung Gemini API</a
+              >, quy định độ tuổi, đối tượng ứng dụng và cách xử lý dữ liệu theo
+              dịch vụ miễn phí/trả phí.
+            </li>
+            <li>
+              <a
+                href="https://vanban.chinhphu.vn/?docid=214590&amp;pageid=27160&amp;typegroupid=3"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</a
+              >, hiệu lực 01/01/2026.
+            </li>
+            <li>
+              <a
+                href="https://vanban.chinhphu.vn/?docid=216387&amp;pageid=27160&amp;typegroupid=4"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Nghị định 356/2025/NĐ-CP</a
+              >, hiệu lực 01/01/2026.
+            </li>
+            <li>
+              <a
+                href="https://discord.com/privacy/policy/"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Chính sách quyền riêng tư Discord</a
+              >.
+            </li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <p>
+        FoxAI ·
+        <a href="chinh-sach-bao-mat.html">Chính sách quyền riêng tư</a> ·
+        <a href="dieu-khoan-dich-vu.html">Điều khoản dịch vụ</a>
+      </p>
+    </footer>
+
+    <script>
+      (function () {
+        var d = document.getElementById("toc-details");
+        if (!d || !window.matchMedia) return;
+        var mq = window.matchMedia("(min-width:56rem)");
+        function sync() {
+          d.open = mq.matches;
+        }
+        sync();
+        if (mq.addEventListener) mq.addEventListener("change", sync);
+      })();
+    </script>
+  </body>
+</html>
